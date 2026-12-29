@@ -1,88 +1,160 @@
-<h1 align="center">Connect</h1>
-<p align="center">A VPN client for Windows, Android, Android TV and Linux that can use several internet lines at once.</p>
+<p align="center"><img src="docs/cover.png" alt="Connect: two bad internets, one good one"></p>
+
 <p align="center">
-<a href="https://github.com/Koteika3528/connect/releases/latest"><b>Download</b></a> · <a href="#what-it-does">Features</a> · <a href="#how-it-is-built">How it is built</a> · <a href="#the-hard-parts">The hard parts</a> · <a href="README.ru.md">По-русски</a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Windows-1.53.exe"><img src="https://img.shields.io/badge/Windows-download-2f81c7?style=for-the-badge" alt="Download for Windows"></a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44.apk"><img src="https://img.shields.io/badge/Android_and_TV-download-2f9e6e?style=for-the-badge" alt="Download for Android and Android TV"></a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.53/connect-vpn_1.0_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-download-b5562b?style=for-the-badge" alt="Download for Ubuntu"></a>
 </p>
+<p align="center">Free. No account. No ads. Nothing is sent to me. · <a href="README.ru.md">По-русски</a></p>
 
-<p align="center"><img src="docs/windows-home.png" width="760" alt="Main screen on Windows"></p>
+# Your provider blocks your VPN? This one fights back
 
-You bring your own server or subscription link, Connect does the rest: checks latency, connects, watches the link, shares it with a TV or a console. No account, no ads, no statistics sent to anyone.
+Most VPN apps have one plan: connect. If the network cuts the connection, you get an endless spinner.
 
-I wrote it alone, from the packet level to the interface. People use it every day.
+Connect was built on networks that hunt for VPNs. When the usual connection is cut, it sends the same first packet again, sliced in a different way, until the filter stops recognising it. Your server needs no changes, and you do not press anything.
 
-## Download
+> **Measured on a mobile network that cuts connections to foreign servers:**
+> usual connection **0 of 3**, with Connect **10 of 10**, in about 0.4 seconds.
 
-| System | File | Notes |
-|---|---|---|
-| Windows 10, 11 (64-bit) | [Connect-Windows-1.53.exe](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Windows-1.53.exe) | Installs, or just runs without installing. Asks for administrator rights: it creates a network adapter |
-| Android 8+, Android TV | [Connect-Android-2.44.apk](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44.apk) | One file for all phones. [arm64 only](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44-arm64.apk) is half the size |
-| Ubuntu 24.04+ | [connect-vpn_1.0_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.53/connect-vpn_1.0_amd64.deb) | `sudo apt install ./connect-vpn_1.0_amd64.deb` |
+<p align="center"><img src="docs/demo.gif" width="820" alt="Connecting, then adding a phone and a cable, then pulling the cable out"></p>
+<p align="center"><sub>Real interface, made-up servers and speeds.</sub></p>
 
-The APK is signed with my key, SHA-256 of the certificate `43b2e19b79563bb472247a29cf5fcb90aa18e7fdcefc879329e03eb396dde709`, and asks for no access to files, contacts, location or messages. On x86 TV boxes take `Connect-Android-2.44-x86_64.apk` from the release. Google may still offer to scan an app that did not come from its store.
+## Six things you will not want to give up
 
-The Windows file is not signed with a paid certificate, so SmartScreen asks once: *More info*, *Run anyway*. Checksums are in `SHA256SUMS` of the release.
+### 1. It throws every internet you have into one pot
 
-Then press **+** and paste a subscription link, a `vless://` link or a JSON config.
+Weak hotel Wi-Fi, a phone on USB and a neighbour's cable? Tick all three. Connect loads them together, and when one dies, the rest go on.
 
-## What it does
+<img align="right" src="docs/windows-lines.png" width="330" alt="Choosing several network interfaces">
 
-<table>
-<tr>
-<td width="50%"><img src="docs/windows-lines.png" alt="Choosing network interfaces"></td>
-<td>
+Torrents, updates, browsers and everything that opens many connections get faster right away.
 
-### Several lines at once
-Tick cable, Wi-Fi and a phone on USB, and Connect spreads traffic over all of them. One breaks, the others go on without a reconnect.
-
-With my own server part even a single download is split between the lines. Measured in a virtual machine:
+With my server part even **a single download** is split between the lines:
 
 | Lines | Together |
 |---|---|
-| cable 300 + Wi-Fi 45 Mbit/s | 336 Mbit/s |
-| cable 300 + bad Wi-Fi 15 Mbit/s | 309 Mbit/s |
-| two mobile lines, 20 each | 34–40 Mbit/s |
+| cable 300 + Wi-Fi 45 Mbit/s | **336 Mbit/s** |
+| cable 300 + bad Wi-Fi 15 Mbit/s | **309 Mbit/s** |
+| two mobile lines of about 20 | **34–40 Mbit/s** |
 
-The server part is not in this release: there the split goes by connections.
+<sub>Measured in a virtual machine. The server part is not in this release yet: here different connections go to different lines. Need the full version? <a href="https://t.me/kotik3528">Write to me</a>.</sub>
 
-</td>
-</tr>
-<tr>
-<td>
+<br clear="right">
 
-### Sharing with a TV, a box, a console
-Hotspot over Wi-Fi or a free Ethernet port. Devices get the VPN without any app on them. Speed and traffic of each device, names, blocking.
+### 2. It opens blocked sites with the VPN turned off
 
-</td>
-<td width="50%"><img src="docs/windows-hotspot.png" alt="Hotspot"></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/windows-zapret.png" alt="Zapret"></td>
-<td>
+No server, no subscription, no speed loss. The second tab, Zapret, changes the first packets of a connection right on your device so that the filter lets them through. Your traffic goes straight to the site.
 
-### A mode without any server
-Some providers break connections to certain sites by their first packets. The second tab changes these packets on the device itself and finds the working recipe for the provider. Windows and Linux use [zapret](https://github.com/bol-van/zapret2), Android has my own implementation without root.
+- **Finds the working recipe for your provider** and checks sites with it and without it.
+- **Notices blocked sites by itself** and adds them to the list.
+- YouTube, Discord with voice, Telegram, Instagram, X, plus any address you type in.
+- On Android it needs **no root**.
 
-</td>
-</tr>
-</table>
+<p align="center"><img src="docs/windows-zapret.png" width="760" alt="Sites without Zapret and with it"></p>
 
-**Also**
+### 3. Your TV and your console get a VPN without installing anything
 
-- VLESS (TCP, XHTTP, WebSocket, gRPC, REALITY), VMess, Trojan, Shadowsocks, Hysteria2. Subscriptions in Clash/Mihomo, sing-box and plain formats.
-- Apps that go around the VPN, on Windows and Android.
-- A watchdog on Android: the server is silent, so the core restarts, then a spare server takes over, and later Connect returns to the chosen one.
-- An Android TV screen for a remote control.
-- Traffic by day and by server. Sites are never recorded.
-- True black theme for AMOLED, your own themes, English and Russian.
+Turn on the hotspot, choose a server for it, connect the TV. Done. It works over Wi-Fi or a free Ethernet port, and the server for guests can differ from your own.
+
+You see every device: speed, traffic, first visit. Give it a name or block it. **If the VPN drops, guests lose the internet instead of leaking past it.**
+
+<p align="center"><img src="docs/windows-hotspot.png" width="760" alt="Hotspot with devices"></p>
+
+### 4. It eats any link you throw at it
+
+Paste whatever your provider or your panel gives you. Connect works out the format.
+
+| | |
+|---|---|
+| **Protocols** | VLESS, VMess, Trojan, Shadowsocks, Hysteria2, WireGuard, SOCKS5, HTTP |
+| **Disguise and transport** | REALITY, Vision, TLS with a browser fingerprint, XHTTP, WebSocket, gRPC, HTTPUpgrade, mKCP, Salamander |
+| **Subscriptions** | plain and base64 lists, **Clash and Mihomo** (YAML), **sing-box** (JSON), **Xray** (JSON) |
+| **Groups** | `url-test`, `fallback` and `load-balance` become one entry that keeps the fastest server |
+
+<sub>Not supported: TUIC, AnyTLS, ShadowsocksR, Snell, AmneziaWG, servers that ask to skip certificate checks. WireGuard comes from subscriptions, not from <code>.conf</code> files.</sub>
+
+### 5. Other apps cannot spy on it
+
+Many VPN apps open a proxy on `127.0.0.1`. Any app on the phone can find that door, use it, and learn your server's address. **Connect has no such door.** It reads packets straight from the network adapter of the system.
+
+On Android it also works with the system kill switch and always-on mode. Lists of sites you open are never written down.
+
+### 6. A dead server is not your problem
+
+On Android a watchdog checks that the VPN really passes traffic, not just that it is "on". No answer: it restarts the core, then takes a spare server, and returns to yours when it is back.
+
+## And the small things that add up
 
 <p align="center">
-<img src="docs/android-home.png" width="230" alt="Android">
-<img src="docs/windows-settings.png" width="230" alt="Settings">
-<img src="docs/windows-stats.png" width="230" alt="Traffic statistics">
+<img src="docs/android-home.png" width="225" alt="Android, servers"> <img src="docs/android-zapret.png" width="225" alt="Android, Zapret"> <img src="docs/windows-settings.png" width="225" alt="Settings"> <img src="docs/windows-stats.png" width="225" alt="Traffic statistics">
 </p>
-<p align="center"><sub>Servers and devices in the pictures are made up.</sub></p>
 
-## How it is built
+- **Apps that go around the VPN**: banks, games, anything you pick, on Windows and Android.
+- **"Open without VPN"** on Android: turns the VPN off first, then starts the app that hates it.
+- **Android TV** screen made for a remote control.
+- **Latency** of all servers in one tap, sorting, pinned subscriptions, your own names, automatic refresh.
+- **Traffic** by day and by server, 30 days back.
+- **True black** for AMOLED, your own themes with any colours, and a cat instead of the power button.
+- **Quick settings tile**, tray icon, autostart, connecting at launch.
+- **English and Russian.**
+
+## Get it
+
+| System | File |
+|---|---|
+| Windows 10, 11 (64-bit) | [Connect-Windows-1.53.exe](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Windows-1.53.exe), installs or just runs |
+| Android 8+, Android TV | [Connect-Android-2.44.apk](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44.apk), or [arm64](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44-arm64.apk) at half the size, or [x86_64](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44-x86_64.apk) for Intel boxes |
+| Ubuntu 24.04+ | [connect-vpn_1.0_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.53/connect-vpn_1.0_amd64.deb), `sudo apt install ./connect-vpn_1.0_amd64.deb` |
+
+1. Install it.
+2. Press **+** and paste your link. There is no server inside: bring your own or one from your provider.
+3. Press the big button.
+
+<details>
+<summary><b>Why does Windows or Google warn me?</b></summary>
+<br>
+
+The Windows file is not signed with a paid certificate, so SmartScreen asks once: *More info*, *Run anyway*. Google may offer to scan an app that did not come from its store. Administrator rights on Windows are needed to create a network adapter.
+
+The APK asks for no access to files, contacts, location or messages. It is signed with my key, SHA-256 of the certificate: `43b2e19b79563bb472247a29cf5fcb90aa18e7fdcefc879329e03eb396dde709`. Checksums of all files are in `SHA256SUMS` of the [release](https://github.com/Koteika3528/connect/releases/latest).
+</details>
+
+<details>
+<summary><b>Will it work in my country?</b></summary>
+<br>
+
+It was made and hardened on Russian networks, where filters cut VPNs by protocol, by server name and by size of the first answer. Recipes are looked for on your own network, so nothing is tied to one country. But I have not tested it in Iran, China, Turkey or Pakistan, and I will not promise what I have not seen. Tried it there? [Tell me what happened](https://github.com/Koteika3528/connect/issues), good or bad.
+
+Check the law where you live: in some countries tools like this are restricted.
+</details>
+
+<details>
+<summary><b>What works where?</b></summary>
+<br>
+
+| | Windows | Android | Linux |
+|---|---|---|---|
+| VPN, all protocols | ✓ | ✓ | ✓ |
+| Slicing the first packets of the VPN | | ✓ | ✓ |
+| Blocked sites without a VPN | ✓ | ✓ | ✓ |
+| Several lines at once | ✓ | | ✓ |
+| Hotspot | ✓ | with root | |
+| Apps outside the VPN | ✓ | ✓ | |
+| Watchdog with a spare server | | ✓ | |
+</details>
+
+<details>
+<summary><b>What has been tested?</b></summary>
+<br>
+
+- **Windows:** this exact file on Windows 10 in a virtual machine: installing, VPN, sites without a VPN. The app itself runs on users' computers. No separate tests on Windows 11.
+- **Android:** the app on real phones and boxes, this public build in an Android 16 emulator. Hotspot with root was not tried on a real phone.
+- **Linux:** sites without a VPN on one laptop. VPN and joining lines were not tested on many distributions.
+- **Hotspot:** Ethernet on a real laptop. Some Wi-Fi adapters may refuse.
+- **Subscriptions:** every format above is checked by automated tests against the real core.
+</details>
+
+## For developers
 
 About 27 thousand lines of Go and 3.4 thousand of Kotlin, only my own code, and 67 automated tests. The network part is written once, every system has its own app around it.
 
@@ -119,23 +191,16 @@ The core does not know where it runs. Everything that depends on the system (ada
 
 **Two locks facing each other.** Connecting sometimes hung forever, with no error and no load. One part held a shared lock during a network request, another took the same two locks in the opposite order. The fix took a few lines, finding it took much longer.
 
-## What has been tested
-
-| | Tested | Not tested |
-|---|---|---|
-| Windows | this exact file on Windows 10 in a virtual machine: installing, VPN, the mode without a server. The app itself runs on users' computers | separate tests on Windows 11 |
-| Android | the app on real phones and boxes, this public build in an Android 16 emulator | sharing with root on a phone |
-| Linux | the mode without a server on one laptop | VPN and joining lines on many distributions |
-| Sharing | Ethernet on a real laptop | some Wi-Fi adapters |
-
 ## Source code
 
 The full source is closed. This repository has the installers, a description of the project and [samples of the code](snippets). The installers are free for personal use, see [LICENSE](LICENSE).
 
-Connections are handled by [Xray-core](https://github.com/XTLS/Xray-core) (MPL-2.0). My change to it is open: [patches/xray-connect.patch](patches/xray-connect.patch). Everything else that is inside is listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+Connections are handled by [Xray-core](https://github.com/XTLS/Xray-core) (MPL-2.0), my change to it is open: [patches/xray-connect.patch](patches/xray-connect.patch). Sites without a VPN on Windows and Linux are opened with [zapret](https://github.com/bol-van/zapret2). Everything that is inside is listed in [THIRD_PARTY.md](THIRD_PARTY.md).
 
-## Contact
+## Need something like this?
 
-I take on work like this: network clients, VPN servers, gateways, apps for Android and Windows. Telegram [@kotik3528](https://t.me/kotik3528). Bugs go to [Issues](https://github.com/Koteika3528/connect/issues).
+I build network clients, VPN servers, gateways and apps for Android and Windows. Telegram [@kotik3528](https://t.me/kotik3528).
+
+If Connect helped you, a ⭐ helps others find it.
 
 <sub>Written with the help of Claude.</sub>
