@@ -1,8 +1,8 @@
 # Third-party work / Чужие части
 
-Connect is built on other people's work. None of their files are in this repository, only the list of what the program itself uses.
+Connect is built on other people's work. The repository has only the list, the installers in the releases carry these parts inside. The sources are at the links, my change to Xray-core is in [patches](patches).
 
-Connect стоит на работе других людей. Их файлов в этом репозитории нет, это список того, что использует сама программа.
+Connect стоит на работе других людей. В репозитории только список, сами части лежат внутри установщиков из выпусков. Исходники по ссылкам, моя правка к Xray-core в [patches](patches).
 
 | Project | Author | What for / Для чего | Licence |
 |---|---|---|---|

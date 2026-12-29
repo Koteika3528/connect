@@ -1,0 +1,150 @@
+Change to Xray-core, applies to commit 8822721 (https://github.com/XTLS/Xray-core). Licence: MPL-2.0, the same as Xray-core.
+
+diff --git a/app/router/condition.go b/app/router/condition.go
+index c4a0e91..b432e15 100644
+--- a/app/router/condition.go
++++ b/app/router/condition.go
+@@ -368,7 +368,14 @@ func (m *ProcessNameMatcher) Apply(ctx routing.Context) bool {
+ 			dstIP, dstPort = dst.Address.IP().String(), uint16(dst.Port)
+ 		}
+ 	}
+-	pid, name, absPath, err := net.FindProcess(network, srcIP, srcPort, dstIP, dstPort)
++	var pid int
++	var name, absPath string
++	var err error
++	if f := net.ProcessHostFinder; f != nil { // Connect: the app decides by the server name too
++		pid, name, absPath, err = f(network, srcIP, srcPort, dstIP, dstPort, ctx.GetTargetDomain())
++	} else {
++		pid, name, absPath, err = net.FindProcess(network, srcIP, srcPort, dstIP, dstPort)
++	}
+ 	if err != nil {
+ 		if err != net.ErrNotLocal {
+ 			errors.LogError(context.Background(), "Unables to find local process name: ", err)
+diff --git a/common/net/find_process_host.go b/common/net/find_process_host.go
+new file mode 100644
+index 0000000..d35188c
+--- /dev/null
++++ b/common/net/find_process_host.go
+@@ -0,0 +1,4 @@
++package net
++
++// ProcessHostFinder (Connect): like FindProcess, plus the domain the connection goes to, when sniffing has found it. Empty: FindProcess is used.
++var ProcessHostFinder func(network, srcIP string, srcPort uint16, destIP string, destPort uint16, host string) (int, string, string, error)
+diff --git a/proxy/tun/handler.go b/proxy/tun/handler.go
+index b9cb0e5..1248963 100644
+--- a/proxy/tun/handler.go
++++ b/proxy/tun/handler.go
+@@ -4,6 +4,7 @@ import (
+ 	"context"
+ 	"net/netip"
+ 	"strings"
++	"sync"
+ 	"syscall"
+ 
+ 	"github.com/xtls/xray-core/app/policy"
+@@ -89,6 +90,9 @@ var _ ConnectionHandler = (*Handler)(nil)
+ // Handler implements common.Runnable
+ var _ common.Runnable = (*Handler)(nil)
+ 
++// Connect: the controller list is global and only grows, so one registration serves every start
++var bindOnce sync.Once
++
+ func (t *Handler) Start() error {
+ 	tunName := t.config.Name
+ 	tunInterface, err := NewTun(t.config)
+@@ -107,8 +111,12 @@ func (t *Handler) Start() error {
+ 		}
+ 		updater = &InterfaceUpdater{tunIndex: tunIndex, fixedName: t.config.AutoOutboundsInterface}
+ 		updater.Update()
+-		internet.RegisterDialerController(func(network, address string, c syscall.RawConn) error {
+-			iface := updater.Get()
++		bindOnce.Do(func() { internet.RegisterDialerController(func(network, address string, c syscall.RawConn) error {
++			u := updater
++			if u == nil { // Connect: the TUN is closed, the system chooses the interface
++				return nil
++			}
++			iface := u.Get()
+ 			if iface == nil {
+ 				errors.LogInfo(context.Background(), "[tun] falied to set interface > iface == nil")
+ 				return errors.New("iface not found")
+@@ -129,7 +137,7 @@ func (t *Handler) Start() error {
+ 				return sockErr
+ 			}
+ 			return controlErr
+-		})
++		}) })
+ 	}
+ 
+ 	errors.LogInfo(t.ctx, tunName, " created")
+@@ -234,6 +242,7 @@ func (t *Handler) HandleConnection(conn net.Conn, destination net.Destination) {
+ 
+ // Close implements common.Closable.
+ func (t *Handler) Close() error {
++	defer func() { updater = nil }()
+ 	// cancel first so every dispatch in flight unwinds, then close the stack (resets TCP, ends UDP flows)
+ 	// and the tun
+ 	if t.cancel != nil {
+diff --git a/proxy/tun/tun_windows.go b/proxy/tun/tun_windows.go
+index 541eb31..da89398 100644
+--- a/proxy/tun/tun_windows.go
++++ b/proxy/tun/tun_windows.go
+@@ -57,7 +57,13 @@ var _ Tun = (*WindowsTun)(nil)
+ 
+ // NewTun creates a Wintun interface with the given name. Should a Wintun
+ // interface with the same name exist, it tried to be reused.
++// Custom (Connect): packets come from elsewhere, not from a Wintun interface.
++var Custom func() (Tun, error)
++
+ func NewTun(options *Config) (Tun, error) {
++	if Custom != nil {
++		return Custom()
++	}
+ 	// instantiate wintun adapter
+ 	adapter, err := open(options.Name, options.Desc, options.GUID)
+ 	if err != nil {
+@@ -135,6 +141,10 @@ func ipv6Off() bool {
+ 	return err == nil && value&0x10 != 0
+ }
+ 
++// ConfigRetries (Connect): how many seconds to wait for Windows to attach the IP stack to a new adapter.
++// When it does not within a couple of seconds, a new adapter usually gets it at once.
++var ConfigRetries = 15
++
+ func (t *WindowsTun) Start() (err error) {
+ 	var address4, address6 bool
+ 	addresses := make([]netip.Prefix, 0, len(t.options.Gateway))
+@@ -191,8 +201,8 @@ func (t *WindowsTun) Start() (err error) {
+ 	var firstErr error
+ startOver:
+ 	if retryTimes > 0 {
+-		if retryTimes > 15 {
+-			return windows.ERROR_NOT_FOUND
++		if retryTimes > ConfigRetries {
++			return firstErr
+ 		}
+ 		errors.LogErrorInner(context.Background(), firstErr, "Interface configuration failed, retrying attempt ", retryTimes, "/15")
+ 		time.Sleep(time.Second)
+@@ -624,6 +634,13 @@ const (
+ )
+ 
+ func setinterface(network, address string, fd uintptr, iface *net.Interface) error {
++	// Connect: an outbound bound by its own sockopt.interface keeps its interface
++	if v, err := windows.GetsockoptInt(windows.Handle(fd), windows.IPPROTO_IP, IP_UNICAST_IF); err == nil && v != 0 {
++		return nil
++	}
++	if v, err := windows.GetsockoptInt(windows.Handle(fd), windows.IPPROTO_IPV6, IPV6_UNICAST_IF); err == nil && v != 0 {
++		return nil
++	}
+ 	var index [4]byte
+ 	binary.BigEndian.PutUint32(index[:], uint32(iface.Index))
+ 
+@@ -693,7 +710,8 @@ func findOutboundInterface(tunIndex int, fixedName string) (*net.Interface, erro
+ 			}
+ 		}
+ 
+-		if ifrow.Type == windows.IF_TYPE_IEEE80211 {
++		// Connect: the lowest metric wins, as in Windows itself, so cable goes before Wi-Fi
++		if false && ifrow.Type == windows.IF_TYPE_IEEE80211 {
+ 			if r[i].Metric+iface.Metric < lowestMetricWifi {
+ 				lowestMetricWifi = r[i].Metric + iface.Metric
+ 				indexWifi = r[i].InterfaceIndex

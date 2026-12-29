@@ -9,6 +9,12 @@ from the code, texts, diagrams and pictures in this repository, in whole or in
 part. GitHub users may view and fork it on GitHub as GitHub's Terms of Service
 allow, this gives no other rights.
 
+Installers published in the releases of this repository are free for personal use:
+you may download, install and run them, and give the unchanged files to others
+free of charge. Third-party parts inside keep their own licences.
+
+The file patches/xray-connect.patch is under the Mozilla Public License 2.0.
+
 Everything is provided "as is", without warranty of any kind.
 
 Third-party names and works belong to their authors, see THIRD_PARTY.md.
@@ -25,6 +31,12 @@ Third-party names and works belong to their authors, see THIRD_PARTY.md.
 тексты, схемы и картинки отсюда и делать на их основе свои продукты, целиком
 или частями. Смотреть и делать форк на самом GitHub можно в пределах условий
 GitHub, других прав это не даёт.
+
+Установщики из выпусков этого репозитория бесплатны для личного пользования:
+их можно скачивать, ставить, запускать и бесплатно передавать другим без
+изменений. Чужие части внутри остаются под своими лицензиями.
+
+Файл patches/xray-connect.patch распространяется по Mozilla Public License 2.0.
 
 Всё предоставляется как есть, без гарантий.
 
