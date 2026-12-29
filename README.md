@@ -18,6 +18,8 @@ I wrote it alone, from the packet level to the interface. People use it every da
 | Android 8+, Android TV | [Connect-Android-2.44.apk](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44.apk) | One file for all phones. [arm64 only](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44-arm64.apk) is half the size |
 | Ubuntu 24.04+ | [connect-vpn_1.0_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.53/connect-vpn_1.0_amd64.deb) | `sudo apt install ./connect-vpn_1.0_amd64.deb` |
 
+The APK is signed with my key, SHA-256 of the certificate `43b2e19b79563bb472247a29cf5fcb90aa18e7fdcefc879329e03eb396dde709`, and asks for no access to files, contacts, location or messages. On x86 TV boxes take `Connect-Android-2.44-x86_64.apk` from the release. Google may still offer to scan an app that did not come from its store.
+
 The Windows file is not signed with a paid certificate, so SmartScreen asks once: *More info*, *Run anyway*. Checksums are in `SHA256SUMS` of the release.
 
 Then press **+** and paste a subscription link, a `vless://` link or a JSON config.
