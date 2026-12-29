@@ -1,9 +1,9 @@
 <p align="center"><img src="docs/cover.png" alt="Connect: two bad internets, one good one"></p>
 
 <p align="center">
-<a href="https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Windows-1.56.exe"><img src="https://img.shields.io/badge/Windows-download-2f81c7?style=for-the-badge" alt="Download for Windows"></a>
-<a href="https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45.apk"><img src="https://img.shields.io/badge/Android_and_TV-download-2f9e6e?style=for-the-badge" alt="Download for Android and Android TV"></a>
-<a href="https://github.com/Koteika3528/connect/releases/download/v1.56/connect-vpn_1.3_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-download-b5562b?style=for-the-badge" alt="Download for Ubuntu"></a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.56.1/Connect-Windows-1.56.exe"><img src="https://img.shields.io/badge/Windows-download-2f81c7?style=for-the-badge" alt="Download for Windows"></a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.56.1/Connect-Android-2.45.1.apk"><img src="https://img.shields.io/badge/Android_and_TV-download-2f9e6e?style=for-the-badge" alt="Download for Android and Android TV"></a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.56.1/connect-vpn_1.3_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-download-b5562b?style=for-the-badge" alt="Download for Ubuntu"></a>
 </p>
 <p align="center">Free. No account. No ads. Nothing is sent to me. · <a href="README.ru.md">По-русски</a></p>
 
@@ -33,6 +33,8 @@ Most VPN apps have one plan: connect. If the network cuts the connection, you ge
 |---|---|
 | right | check latency, share |
 | left | rename, delete |
+
+<p align="center"><img src="docs/android-servers.png" width="680" alt="The list of servers, a swiped server, a QR code to share"></p>
 
 Swipe the heading of a subscription the same way to check, refresh or delete all of it. Servers that came with a subscription have only the latency check, because the subscription decides the rest. Prefer buttons? The **⋮** next to a server, or a long press, opens the same things as a menu.
 
@@ -123,15 +125,15 @@ On Android a watchdog checks that the VPN really passes traffic, not just that i
 
 ## Get it
 
-Version numbers differ by system: this release is **1.56** on Windows, **2.45** on Android and **1.3** on Linux.
+Version numbers differ by system: this release is **1.56** on Windows, **2.45.1** on Android and **1.3** on Linux.
 
 | System | File | Size |
 |---|---|---|
-| Windows 10, 11 (64-bit) | [Connect-Windows-1.56.exe](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Windows-1.56.exe), one file: install it or run it as is | 42 MB |
-| Android 8+, Android TV | [Connect-Android-2.45.apk](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45.apk), if you are not sure which one to take | 27 MB |
-| | [Connect-Android-2.45-arm64.apk](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45-arm64.apk), for most phones | 14 MB |
-| | [Connect-Android-2.45-x86_64.apk](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45-x86_64.apk), for TV boxes with an Intel processor | 15 MB |
-| Ubuntu 24.04+ (64-bit) | [connect-vpn_1.3_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.56/connect-vpn_1.3_amd64.deb) | 11 MB |
+| Windows 10, 11 (64-bit) | [Connect-Windows-1.56.exe](https://github.com/Koteika3528/connect/releases/download/v1.56.1/Connect-Windows-1.56.exe), one file: install it or run it as is | 42 MB |
+| Android 8+, Android TV | [Connect-Android-2.45.1.apk](https://github.com/Koteika3528/connect/releases/download/v1.56.1/Connect-Android-2.45.1.apk), if you are not sure which one to take | 27 MB |
+| | [Connect-Android-2.45.1-arm64.apk](https://github.com/Koteika3528/connect/releases/download/v1.56.1/Connect-Android-2.45.1-arm64.apk), for most phones | 14 MB |
+| | [Connect-Android-2.45.1-x86_64.apk](https://github.com/Koteika3528/connect/releases/download/v1.56.1/Connect-Android-2.45.1-x86_64.apk), for TV boxes with an Intel processor | 15 MB |
+| Ubuntu 24.04+ (64-bit) | [connect-vpn_1.3_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.56.1/connect-vpn_1.3_amd64.deb) | 11 MB |
 
 1. Install it. On Ubuntu: `sudo apt install ./connect-vpn_1.3_amd64.deb`
 2. Press **+** and paste your link, or scan a QR code on Android.
@@ -244,7 +246,7 @@ Connections are handled by [Xray-core](https://github.com/XTLS/Xray-core) (MPL-2
 
 ## Need something like this?
 
-I build network clients, VPN servers, gateways and apps for Android and Windows. Kotik, Telegram [@kotik3528](https://t.me/kotik3528).
+I build network clients, VPN servers, gateways and apps for Android and Windows. koteika3528, Telegram [@kotik3528](https://t.me/kotik3528).
 
 If Connect helped you, a ⭐ helps others find it.
 

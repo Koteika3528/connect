@@ -1,9 +1,9 @@
 <p align="center"><img src="docs/cover.png" alt="Connect: два плохих интернета, один хороший"></p>
 
 <p align="center">
-<a href="https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Windows-1.56.exe"><img src="https://img.shields.io/badge/Windows-скачать-2f81c7?style=for-the-badge" alt="Скачать для Windows"></a>
-<a href="https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45.apk"><img src="https://img.shields.io/badge/Android_и_ТВ-скачать-2f9e6e?style=for-the-badge" alt="Скачать для Android и Android TV"></a>
-<a href="https://github.com/Koteika3528/connect/releases/download/v1.56/connect-vpn_1.3_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-скачать-b5562b?style=for-the-badge" alt="Скачать для Ubuntu"></a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.56.1/Connect-Windows-1.56.exe"><img src="https://img.shields.io/badge/Windows-скачать-2f81c7?style=for-the-badge" alt="Скачать для Windows"></a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.56.1/Connect-Android-2.45.1.apk"><img src="https://img.shields.io/badge/Android_и_ТВ-скачать-2f9e6e?style=for-the-badge" alt="Скачать для Android и Android TV"></a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.56.1/connect-vpn_1.3_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-скачать-b5562b?style=for-the-badge" alt="Скачать для Ubuntu"></a>
 </p>
 <p align="center">Бесплатно. Без учётной записи. Без рекламы. Мне ничего не отправляется. · <a href="README.md">English</a></p>
 
@@ -33,6 +33,8 @@ Connect это VPN-клиент для Windows, Android, Android TV и Ubuntu. *
 |---|---|
 | вправо | проверить задержку, поделиться |
 | влево | переименовать, удалить |
+
+<p align="center"><img src="docs/android-servers.png" width="680" alt="Список серверов, сдвинутый сервер, QR-код"></p>
 
 Заголовок подписки сдвигается так же: проверить, обновить или удалить её целиком. У серверов из подписки есть только проверка задержки, остальным управляет сама подписка. Удобнее кнопки? **⋮** рядом с сервером или долгое нажатие откроют то же самое в меню.
 
@@ -123,15 +125,15 @@ Connect это VPN-клиент для Windows, Android, Android TV и Ubuntu. *
 
 ## Установка
 
-Номера версий у систем разные: в этом выпуске **1.56** для Windows, **2.45** для Android и **1.3** для Linux.
+Номера версий у систем разные: в этом выпуске **1.56** для Windows, **2.45.1** для Android и **1.3** для Linux.
 
 | Система | Файл | Размер |
 |---|---|---|
-| Windows 10, 11 (64 бита) | [Connect-Windows-1.56.exe](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Windows-1.56.exe), один файл: можно установить, можно просто запустить | 42 МБ |
-| Android 8+, Android TV | [Connect-Android-2.45.apk](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45.apk), если не знаете, какой взять | 27 МБ |
-| | [Connect-Android-2.45-arm64.apk](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45-arm64.apk), для большинства телефонов | 14 МБ |
-| | [Connect-Android-2.45-x86_64.apk](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45-x86_64.apk), для приставок с процессором Intel | 15 МБ |
-| Ubuntu 24.04+ (64 бита) | [connect-vpn_1.3_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.56/connect-vpn_1.3_amd64.deb) | 11 МБ |
+| Windows 10, 11 (64 бита) | [Connect-Windows-1.56.exe](https://github.com/Koteika3528/connect/releases/download/v1.56.1/Connect-Windows-1.56.exe), один файл: можно установить, можно просто запустить | 42 МБ |
+| Android 8+, Android TV | [Connect-Android-2.45.1.apk](https://github.com/Koteika3528/connect/releases/download/v1.56.1/Connect-Android-2.45.1.apk), если не знаете, какой взять | 27 МБ |
+| | [Connect-Android-2.45.1-arm64.apk](https://github.com/Koteika3528/connect/releases/download/v1.56.1/Connect-Android-2.45.1-arm64.apk), для большинства телефонов | 14 МБ |
+| | [Connect-Android-2.45.1-x86_64.apk](https://github.com/Koteika3528/connect/releases/download/v1.56.1/Connect-Android-2.45.1-x86_64.apk), для приставок с процессором Intel | 15 МБ |
+| Ubuntu 24.04+ (64 бита) | [connect-vpn_1.3_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.56.1/connect-vpn_1.3_amd64.deb) | 11 МБ |
 
 1. Установите. На Ubuntu: `sudo apt install ./connect-vpn_1.3_amd64.deb`
 2. Нажмите **+** и вставьте ссылку, а на Android можно отсканировать QR-код.
@@ -244,7 +246,7 @@ Connect бесплатный, но это не открытый код: полн
 
 ## Нужно что-то похожее?
 
-Делаю сетевые программы, VPN-серверы, шлюзы и приложения для Android и Windows. Kotik, Telegram [@kotik3528](https://t.me/kotik3528).
+Делаю сетевые программы, VPN-серверы, шлюзы и приложения для Android и Windows. koteika3528, Telegram [@kotik3528](https://t.me/kotik3528).
 
 Если Connect помог, ⭐ поможет другим его найти.
 
