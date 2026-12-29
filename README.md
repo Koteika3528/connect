@@ -1,9 +1,9 @@
 <p align="center"><img src="docs/cover.png" alt="Connect: two bad internets, one good one"></p>
 
 <p align="center">
-<a href="https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Windows-1.54.exe"><img src="https://img.shields.io/badge/Windows-download-2f81c7?style=for-the-badge" alt="Download for Windows"></a>
-<a href="https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Android-2.44.apk"><img src="https://img.shields.io/badge/Android_and_TV-download-2f9e6e?style=for-the-badge" alt="Download for Android and Android TV"></a>
-<a href="https://github.com/Koteika3528/connect/releases/download/v1.54/connect-vpn_1.1_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-download-b5562b?style=for-the-badge" alt="Download for Ubuntu"></a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Windows-1.56.exe"><img src="https://img.shields.io/badge/Windows-download-2f81c7?style=for-the-badge" alt="Download for Windows"></a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45.apk"><img src="https://img.shields.io/badge/Android_and_TV-download-2f9e6e?style=for-the-badge" alt="Download for Android and Android TV"></a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.56/connect-vpn_1.3_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-download-b5562b?style=for-the-badge" alt="Download for Ubuntu"></a>
 </p>
 <p align="center">Free. No account. No ads. Nothing is sent to me. · <a href="README.ru.md">По-русски</a></p>
 
@@ -104,9 +104,9 @@ On Android a watchdog checks that the VPN really passes traffic, not just that i
 
 | System | File |
 |---|---|
-| Windows 10, 11 (64-bit) | [Connect-Windows-1.54.exe](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Windows-1.54.exe), installs or just runs |
-| Android 8+, Android TV | [Connect-Android-2.44.apk](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Android-2.44.apk), or [arm64](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Android-2.44-arm64.apk) at half the size, or [x86_64](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Android-2.44-x86_64.apk) for Intel boxes |
-| Ubuntu 24.04+ | [connect-vpn_1.1_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.54/connect-vpn_1.1_amd64.deb), `sudo apt install ./connect-vpn_1.1_amd64.deb` |
+| Windows 10, 11 (64-bit) | [Connect-Windows-1.56.exe](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Windows-1.56.exe), installs or just runs |
+| Android 8+, Android TV | [Connect-Android-2.45.apk](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45.apk), or [arm64](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45-arm64.apk) at half the size, or [x86_64](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45-x86_64.apk) for Intel boxes |
+| Ubuntu 24.04+ | [connect-vpn_1.3_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.56/connect-vpn_1.3_amd64.deb), `sudo apt install ./connect-vpn_1.3_amd64.deb` |
 
 1. Install it.
 2. Press **+** and paste your link. There is no server inside: bring your own or one from your provider.

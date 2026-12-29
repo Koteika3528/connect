@@ -25,9 +25,9 @@
 
 ## Установка
 
-- **Windows 10, 11:** [Connect-Windows-1.54.exe](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Windows-1.54.exe). SmartScreen один раз спросит: «Подробнее», «Выполнить в любом случае».
-- **Android 8+, Android TV:** [Connect-Android-2.44.apk](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Android-2.44.apk), для большинства телефонов хватит [arm64](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Android-2.44-arm64.apk), для приставок на Intel [x86_64](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Android-2.44-x86_64.apk).
-- **Ubuntu 24.04+:** [connect-vpn_1.1_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.54/connect-vpn_1.1_amd64.deb), `sudo apt install ./connect-vpn_1.1_amd64.deb`.
+- **Windows 10, 11:** [Connect-Windows-1.56.exe](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Windows-1.56.exe). SmartScreen один раз спросит: «Подробнее», «Выполнить в любом случае».
+- **Android 8+, Android TV:** [Connect-Android-2.45.apk](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45.apk), для большинства телефонов хватит [arm64](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45-arm64.apk), для приставок на Intel [x86_64](https://github.com/Koteika3528/connect/releases/download/v1.56/Connect-Android-2.45-x86_64.apk).
+- **Ubuntu 24.04+:** [connect-vpn_1.3_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.56/connect-vpn_1.3_amd64.deb), `sudo apt install ./connect-vpn_1.3_amd64.deb`.
 
 Нажмите **+** и вставьте свою ссылку. Серверов внутри нет. Учётных записей, рекламы и отправки данных тоже.
 
