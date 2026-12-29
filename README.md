@@ -15,6 +15,8 @@ Connect was built on networks that hunt for VPNs. When the usual connection is c
 
 > **Measured on a mobile network that cuts connections to foreign servers:**
 > usual connection **0 of 3**, with Connect **10 of 10**, in about 0.4 seconds.
+>
+> <sub>Works on Android and Linux. Test of the Connect core with a real VPN server, one operator.</sub>
 
 <p align="center"><img src="docs/demo.gif" width="820" alt="Connecting, then adding a phone and a cable, then pulling the cable out"></p>
 <p align="center"><sub>Real interface, made-up servers and speeds.</sub></p>
