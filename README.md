@@ -149,7 +149,7 @@ Check the law where you live: in some countries tools like this are restricted.
 <summary><b>What has been tested?</b></summary>
 <br>
 
-- **Windows:** this exact file on Windows 10 in a virtual machine: installing, VPN, sites without a VPN. Slicing: a filter in front of that machine threw away every packet with the server's name in it. Version 1.53 could not connect, 1.54 connected and kept 280 to 300 Mbit/s on a 300 Mbit/s line. The app itself runs on users' computers. No separate tests on Windows 11.
+- **Windows:** this exact file on Windows 10 in a virtual machine: VPN, sites. Installing and the mode without a VPN were checked on 1.53, that part has not changed. Slicing: a filter in front of that machine threw away every packet with the server's name in it. Version 1.53 could not connect, 1.54 connected and kept 280 to 300 Mbit/s on a 300 Mbit/s line. The app itself runs on users' computers. No separate tests on Windows 11.
 - **Android:** the app on real phones and boxes, this public build in an Android 16 emulator. Hotspot with root was not tried on a real phone.
 - **Linux:** sites without a VPN on one laptop. VPN and joining lines were not tested on many distributions.
 - **Hotspot:** Ethernet on a real laptop. Some Wi-Fi adapters may refuse.
