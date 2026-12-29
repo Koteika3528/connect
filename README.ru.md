@@ -5,7 +5,7 @@
 
 Обычный VPN умеет одно: подключаться. Сеть оборвала, и крутится вечное «подключение». Connect в таком случае отправляет тот же первый пакет заново, нарезанный по-другому, пока фильтр не перестанет его узнавать. На сервере менять ничего не надо.
 
-> **Замер на мобильной сети, которая обрывает подключения к зарубежным серверам:** обычным способом 0 из 3, через Connect 10 из 10, примерно за 0,4 секунды. Работает на Android и Linux.
+> **Замер на мобильной сети, которая обрывает подключения к зарубежным серверам:** обычным способом 0 из 3, через Connect 10 из 10, примерно за 0,4 секунды. Работает на Windows, Android и Linux.
 
 <p align="center"><img src="docs/demo.gif" width="820" alt="Подключение, вторая и третья линия, обрыв кабеля"></p>
 <p align="center"><sub>Интерфейс настоящий, серверы и скорости выдуманы.</sub></p>
@@ -25,9 +25,9 @@
 
 ## Установка
 
-- **Windows 10, 11:** [Connect-Windows-1.53.exe](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Windows-1.53.exe). SmartScreen один раз спросит: «Подробнее», «Выполнить в любом случае».
-- **Android 8+, Android TV:** [Connect-Android-2.44.apk](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44.apk), для большинства телефонов хватит [arm64](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44-arm64.apk), для приставок на Intel [x86_64](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44-x86_64.apk).
-- **Ubuntu 24.04+:** [connect-vpn_1.0_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.53/connect-vpn_1.0_amd64.deb), `sudo apt install ./connect-vpn_1.0_amd64.deb`.
+- **Windows 10, 11:** [Connect-Windows-1.54.exe](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Windows-1.54.exe). SmartScreen один раз спросит: «Подробнее», «Выполнить в любом случае».
+- **Android 8+, Android TV:** [Connect-Android-2.44.apk](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Android-2.44.apk), для большинства телефонов хватит [arm64](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Android-2.44-arm64.apk), для приставок на Intel [x86_64](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Android-2.44-x86_64.apk).
+- **Ubuntu 24.04+:** [connect-vpn_1.1_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.54/connect-vpn_1.1_amd64.deb), `sudo apt install ./connect-vpn_1.1_amd64.deb`.
 
 Нажмите **+** и вставьте свою ссылку. Серверов внутри нет. Учётных записей, рекламы и отправки данных тоже.
 

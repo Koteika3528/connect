@@ -1,9 +1,9 @@
 <p align="center"><img src="docs/cover.png" alt="Connect: two bad internets, one good one"></p>
 
 <p align="center">
-<a href="https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Windows-1.53.exe"><img src="https://img.shields.io/badge/Windows-download-2f81c7?style=for-the-badge" alt="Download for Windows"></a>
-<a href="https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44.apk"><img src="https://img.shields.io/badge/Android_and_TV-download-2f9e6e?style=for-the-badge" alt="Download for Android and Android TV"></a>
-<a href="https://github.com/Koteika3528/connect/releases/download/v1.53/connect-vpn_1.0_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-download-b5562b?style=for-the-badge" alt="Download for Ubuntu"></a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Windows-1.54.exe"><img src="https://img.shields.io/badge/Windows-download-2f81c7?style=for-the-badge" alt="Download for Windows"></a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Android-2.44.apk"><img src="https://img.shields.io/badge/Android_and_TV-download-2f9e6e?style=for-the-badge" alt="Download for Android and Android TV"></a>
+<a href="https://github.com/Koteika3528/connect/releases/download/v1.54/connect-vpn_1.1_amd64.deb"><img src="https://img.shields.io/badge/Ubuntu-download-b5562b?style=for-the-badge" alt="Download for Ubuntu"></a>
 </p>
 <p align="center">Free. No account. No ads. Nothing is sent to me. · <a href="README.ru.md">По-русски</a></p>
 
@@ -16,7 +16,7 @@ Connect was built on networks that hunt for VPNs. When the usual connection is c
 > **Measured on a mobile network that cuts connections to foreign servers:**
 > usual connection **0 of 3**, with Connect **10 of 10**, in about 0.4 seconds.
 >
-> <sub>Works on Android and Linux. Test of the Connect core with a real VPN server, one operator.</sub>
+> <sub>Works on Windows, Android and Linux. Test of the Connect core with a real VPN server, one operator.</sub>
 
 <p align="center"><img src="docs/demo.gif" width="820" alt="Connecting, then adding a phone and a cable, then pulling the cable out"></p>
 <p align="center"><sub>Real interface, made-up servers and speeds.</sub></p>
@@ -104,9 +104,9 @@ On Android a watchdog checks that the VPN really passes traffic, not just that i
 
 | System | File |
 |---|---|
-| Windows 10, 11 (64-bit) | [Connect-Windows-1.53.exe](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Windows-1.53.exe), installs or just runs |
-| Android 8+, Android TV | [Connect-Android-2.44.apk](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44.apk), or [arm64](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44-arm64.apk) at half the size, or [x86_64](https://github.com/Koteika3528/connect/releases/download/v1.53/Connect-Android-2.44-x86_64.apk) for Intel boxes |
-| Ubuntu 24.04+ | [connect-vpn_1.0_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.53/connect-vpn_1.0_amd64.deb), `sudo apt install ./connect-vpn_1.0_amd64.deb` |
+| Windows 10, 11 (64-bit) | [Connect-Windows-1.54.exe](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Windows-1.54.exe), installs or just runs |
+| Android 8+, Android TV | [Connect-Android-2.44.apk](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Android-2.44.apk), or [arm64](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Android-2.44-arm64.apk) at half the size, or [x86_64](https://github.com/Koteika3528/connect/releases/download/v1.54/Connect-Android-2.44-x86_64.apk) for Intel boxes |
+| Ubuntu 24.04+ | [connect-vpn_1.1_amd64.deb](https://github.com/Koteika3528/connect/releases/download/v1.54/connect-vpn_1.1_amd64.deb), `sudo apt install ./connect-vpn_1.1_amd64.deb` |
 
 1. Install it.
 2. Press **+** and paste your link. There is no server inside: bring your own or one from your provider.
@@ -137,7 +137,7 @@ Check the law where you live: in some countries tools like this are restricted.
 | | Windows | Android | Linux |
 |---|---|---|---|
 | VPN, all protocols | ✓ | ✓ | ✓ |
-| Slicing the first packets of the VPN | | ✓ | ✓ |
+| Slicing the first packets of the VPN | ✓ | ✓ | ✓ |
 | Blocked sites without a VPN | ✓ | ✓ | ✓ |
 | Several lines at once | ✓ | | ✓ |
 | Hotspot | ✓ | with root | |
@@ -149,7 +149,7 @@ Check the law where you live: in some countries tools like this are restricted.
 <summary><b>What has been tested?</b></summary>
 <br>
 
-- **Windows:** this exact file on Windows 10 in a virtual machine: installing, VPN, sites without a VPN. The app itself runs on users' computers. No separate tests on Windows 11.
+- **Windows:** this exact file on Windows 10 in a virtual machine: installing, VPN, sites without a VPN. Slicing: a filter in front of that machine threw away every packet with the server's name in it. Version 1.53 could not connect, 1.54 connected and kept 280 to 300 Mbit/s on a 300 Mbit/s line. The app itself runs on users' computers. No separate tests on Windows 11.
 - **Android:** the app on real phones and boxes, this public build in an Android 16 emulator. Hotspot with root was not tried on a real phone.
 - **Linux:** sites without a VPN on one laptop. VPN and joining lines were not tested on many distributions.
 - **Hotspot:** Ethernet on a real laptop. Some Wi-Fi adapters may refuse.
@@ -158,7 +158,7 @@ Check the law where you live: in some countries tools like this are restricted.
 
 ## For developers
 
-About 27 thousand lines of Go and 3.4 thousand of Kotlin, only my own code, and 67 automated tests. The network part is written once, every system has its own app around it.
+About 27 thousand lines of Go and 3.4 thousand of Kotlin, only my own code, and 69 automated tests. The network part is written once, every system has its own app around it.
 
 ```mermaid
 flowchart LR
